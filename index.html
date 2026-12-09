@@ -37,10 +37,7 @@
 
       <!-- 觸控(按住式) -->
       <div class="touch-controls" id="touchControls">
-        <p class="ver-note-row" style="margin:.7rem 0 0;text-align:center">
-            <button type="button" id="appVerOpen" style="font:inherit;font-size:.82rem;line-height:1.2;padding:.5rem 1rem;min-height:40px;color:inherit;background:transparent;border:1px solid currentColor;border-radius:999px;opacity:.65;cursor:pointer">🏷️ 改版簡歷・看看前幾版做了什麼</button>
-          </p>
-          <button id="touchLeft" class="touch-action alt">◀</button>
+        <button id="touchLeft" class="touch-action alt">◀</button>
         <button id="touchRight" class="touch-action alt">▶</button>
         <button id="touchPump" class="touch-action">泵/抓板</button>
       </div>
@@ -97,6 +94,9 @@
           </div>
 
           <p class="home-hint" id="modeHint">下坡時<strong>按住空白鍵「泵」</strong>越泵越快;衝出浪頂就會飛起來——空中 ←/→ 轉體、按住空白鍵抓板;轉滿整半圈落地=穩!連續穩落地有連招加成。落水只是噗通一聲大水花,馬上爬回板上,放心衝!</p>
+          <p class="ver-note-row" style="margin:.7rem 0 0;text-align:center">
+            <button type="button" id="appVerOpen" style="font:inherit;font-size:.82rem;line-height:1.2;padding:.5rem 1rem;min-height:40px;color:inherit;background:transparent;border:1px solid currentColor;border-radius:999px;opacity:.65;cursor:pointer">🏷️ 改版簡歷・看看前幾版做了什麼</button>
+          </p>
           <button class="start-button" id="startButton">開始</button>
         </div>
       </div>
@@ -232,7 +232,7 @@
   // 最新的放最前面。改版只要在這裡插一筆。
   var APP_VERSIONS = [
     {
-      "v": "nf6",
+      "v": "nf7",
       "d": "2026-12-09",
       "t": "選單多一顆「🏷️ 改版簡歷」鈕。以前畫面右下角只看得到版本號,卻看不到那一版到底做了什麼;現在點開就有這一份清單,視窗右上角有 ✕ 可以直接關掉,家長和老師可以知道每次更新孩子多了哪些東西可以玩。玩法沒有變。"
     },
