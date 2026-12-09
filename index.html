@@ -37,7 +37,10 @@
 
       <!-- 觸控(按住式) -->
       <div class="touch-controls" id="touchControls">
-        <button id="touchLeft" class="touch-action alt">◀</button>
+        <p class="ver-note-row" style="margin:.7rem 0 0;text-align:center">
+            <button type="button" id="appVerOpen" style="font:inherit;font-size:.82rem;line-height:1.2;padding:.5rem 1rem;min-height:40px;color:inherit;background:transparent;border:1px solid currentColor;border-radius:999px;opacity:.65;cursor:pointer">🏷️ 改版簡歷・看看前幾版做了什麼</button>
+          </p>
+          <button id="touchLeft" class="touch-action alt">◀</button>
         <button id="touchRight" class="touch-action alt">▶</button>
         <button id="touchPump" class="touch-action">泵/抓板</button>
       </div>
@@ -210,6 +213,73 @@
 })();
 </script>
 <div id="appVerBadge" style="position:fixed;right:6px;bottom:4px;font-size:11px;line-height:1;opacity:.55;z-index:2147483000;pointer-events:none;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.9);font-family:system-ui,sans-serif"></div>
+<!-- 🏷 改版簡歷(VT2 2026-09-16 補齊 game-must-haves ⑦ 的下半件)。
+     徽章只回答「我開到哪一版」,這一份回答「每一版做了什麼」——寫給家長與老師看。
+     ★ 徽章維持 pointer-events:none(標籤不是按鈕);簡歷從選單那顆鈕開。
+     ★ 改版時在 APP_VERSIONS 最前面插一筆就好。 -->
+<style>#appVerSheet[hidden]{display:none!important}</style>
+<div id="appVerSheet" hidden style="position:fixed;inset:0;z-index:2147483001;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px;font-family:system-ui,'Noto Sans TC',sans-serif">
+  <div style="max-width:460px;width:100%;max-height:72vh;overflow-y:auto;background:#101a33;border:1px solid #33407a;border-radius:12px;padding:16px 18px;color:#e8ecff;box-shadow:0 18px 50px rgba(0,0,0,.45)">
+    <button type="button" id="appVerX" aria-label="關閉" title="關閉" onclick="document.getElementById('appVerSheet').hidden=true" style="position:sticky;top:0;float:right;z-index:1;width:36px;height:36px;min-height:0;margin:-6px -8px 4px 8px;padding:0;font:inherit;font-size:18px;line-height:1;color:#e8ecff;background:#2a356b;border:1px solid #3a4a8b;border-radius:50%;cursor:pointer">✕</button>
+    <h3 style="margin:0 0 4px;font-size:16px">🏷️ 改版簡歷</h3>
+    <p style="margin:0 0 10px;font-size:12px;line-height:1.6;color:#a9b4e0">每一版新增了什麼,白話寫給家長與老師看。前幾版都列在下面,最新的在最上面。</p>
+    <ol id="appVerList" style="margin:0;padding-left:18px;font-size:13px;line-height:1.85"></ol>
+    <button type="button" id="appVerClose" style="margin-top:14px;width:100%;min-height:44px;font:inherit;color:#e8ecff;background:#2a356b;border:1px solid #3a4a8b;border-radius:8px;cursor:pointer">關閉</button>
+  </div>
+</div>
+<script>
+(function () {
+  // 最新的放最前面。改版只要在這裡插一筆。
+  var APP_VERSIONS = [
+    {
+      "v": "nf6",
+      "d": "2026-12-09",
+      "t": "選單多一顆「🏷️ 改版簡歷」鈕。以前畫面右下角只看得到版本號,卻看不到那一版到底做了什麼;現在點開就有這一份清單,視窗右上角有 ✕ 可以直接關掉,家長和老師可以知道每次更新孩子多了哪些東西可以玩。玩法沒有變。"
+    },
+    {
+      "v": "nf5",
+      "d": "2026-08-20",
+      "t": "畫面右下角多了版本號,回報問題時就知道是哪一版;它開啟十秒後會自己淡出,不會擋住畫面。"
+    },
+    {
+      "v": "nf4",
+      "d": "2026-08-13",
+      "t": "修正了幾處讓遊戲在手機上更穩定的小地方(例如離線時不會誤抓別的網站的檔案)。玩法沒有變。"
+    },
+    {
+      "v": "nf3",
+      "d": "2026-07-25",
+      "t": "3D 衝浪開張:在浪面上衝出速度、飛出浪頂、在空中轉體抓板、穩穩落水,連續落地成功還有加分,時間到看總分拿星星。摔倒不會受傷,永遠能完賽。畫面上有「← 返回大廳」鈕,每一關也配有不同的背景音樂。"
+    }
+  ];
+  var sheet = document.getElementById('appVerSheet');
+  var list = document.getElementById('appVerList');
+  var closeBtn = document.getElementById('appVerClose');
+  if (!sheet || !list || !closeBtn) return;
+  var esc = function (x) {
+    return String(x).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; });
+  };
+  list.innerHTML = APP_VERSIONS.map(function (r) {
+    return '<li style="margin-bottom:.5em"><b>' + esc(r.v) + '</b>(' + esc(r.d) + '):' + esc(r.t) + '</li>';
+  }).join('');
+  function openSheet() { sheet.hidden = false; }
+  function shutSheet() { sheet.hidden = true; }
+  window.__openVersionSheet = openSheet;
+  window.__appVersion = APP_VERSIONS[0].v + '(' + APP_VERSIONS[0].d + ')';
+  // ★ 開簡歷那顆鈕**不一定在本段程式之前**就被解析完(--trigger=fixed 的 anchor 常在徽章後面)。
+  //   直接 getElementById 會拿到 null,鈕就變成按了沒反應——而且靜態檢查全綠、截圖也看不出來。
+  //   ⇒ 還在解析中就等 DOMContentLoaded 再綁。
+  function bindOpener() {
+    var b = document.getElementById('appVerOpen');
+    if (b) b.addEventListener('click', openSheet);
+  }
+  if (document.readyState === 'loading') addEventListener('DOMContentLoaded', bindOpener);
+  else bindOpener();
+  closeBtn.addEventListener('click', shutSheet);
+  sheet.addEventListener('click', function (e) { if (e.target === sheet) shutSheet(); });
+  addEventListener('keydown', function (e) { if (e.key === 'Escape' && !sheet.hidden) shutSheet(); });
+})();
+</script>
     <script>
       /* 🏷️ appVerBadgeFade（0828）：版號徽章是 position:fixed 在右下角，實測會蓋住大廳卡片、
          遊戲的「難度 / 開始比賽」按鈕——pointer-events:none 只讓「點擊」穿過去，字還是被蓋著。
